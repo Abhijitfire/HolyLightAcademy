@@ -91,8 +91,8 @@ export default function HomePage() {
 
               <p className="text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
                 {t(
-                  "St. Xavier's School (Kamakhyaguri) is a private unaided, co-educational school in Kamakhyaguri, Alipurduar (PIN 736202), offering Classes I–VIII in English and Bengali medium.",
-                  "সেন্ট জেভিয়ার্স স্কুল (কামাখ্যাগুড়ি) আলিপুরদুয়ার জেলার কামাখ্যাগুড়িতে (পিন ৭৩৬২০২) অবস্থিত একটি বেসরকারি সহ-শিক্ষা বিদ্যালয়।"
+                  "Kamakhyaguri Mission High School in Kamakhyaguri, Alipurduar (PIN 736202) — nurturing disciplined, confident learners in English and Bengali medium.",
+                  "কামাখ্যাগুড়ি মিশন হাই স্কুল, কামাখ্যাগুড়ি, আলিপুরদুয়ার (পিন ৭৩৬২০২) — ইংরেজি ও বাংলা মাধ্যমে সুশৃঙ্খল ও আত্মবিশ্বাসী শিক্ষার্থী গড়ে তোলার বিশ্বস্ত প্রতিষ্ঠান।"
                 )}
               </p>
 

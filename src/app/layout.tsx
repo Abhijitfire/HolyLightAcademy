@@ -17,19 +17,19 @@ const bengali = Noto_Sans_Bengali({
 
 export const metadata: Metadata = {
   title: {
-    default: "St. Xavier's School | Kamakhyaguri, Alipurduar (PIN 736202)",
-    template: "%s | St. Xavier's School (Kamakhyaguri)",
+    default: "Kamakhyaguri Mission High School | Alipurduar (PIN 736202)",
+    template: "%s | Kamakhyaguri Mission High School",
   },
   description:
-    "St. Xavier's School in Kamakhyaguri & Uttar Kamakhyaguri, Alipurduar, West Bengal (PIN 736202) — Website, Online Admission Portal & Administration Dashboard.",
+    "Kamakhyaguri Mission High School in Kamakhyaguri, Alipurduar, West Bengal (PIN 736202) — Website, Online Admission Portal & Administration Dashboard.",
   keywords: [
-    "St. Xavier's School Kamakhyaguri",
+    "Kamakhyaguri Mission High School",
     "School in Kamakhyaguri 736202",
     "Uttar Kamakhyaguri School",
     "Admission in Kamakhyaguri Alipurduar",
   ],
   openGraph: {
-    title: "St. Xavier's School | Kamakhyaguri, PIN 736202",
+    title: "Kamakhyaguri Mission High School | PIN 736202",
     description:
       "Building Bright Futures Through Knowledge, Values and Excellence.",
     type: "website",
