@@ -32,10 +32,10 @@ export function Navbar() {
             />
             <div>
               <div className="font-bold text-navy-900 text-base md:text-lg leading-tight">
-                {t("The Holy Light Academy", "দ্য হোলি লাইট অ্যাকাডেমি")}
+                {t("St. Xavier's School", "সেন্ট জেভিয়ার্স স্কুল")}
               </div>
               <div className="text-xs text-slate-500">
-                {t("Balapara, New Cooch Behar", "বালাপাড়া, নিউ কোচবিহার")}
+                {t("Kamakhyaguri, PIN 736202", "কামাখ্যাগুড়ি, পিন ৭৩৬২০২")}
               </div>
             </div>
           </Link>

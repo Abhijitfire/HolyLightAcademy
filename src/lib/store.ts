@@ -99,23 +99,23 @@ export interface AdmissionApplication {
 }
 
 export const INITIAL_SCHOOL_PROFILE: SchoolProfile = {
-  name: "The Holy Light Academy",
+  name: "St. Xavier's School (Kamakhyaguri)",
   taglineEn: "Building Bright Futures Through Knowledge, Values and Excellence.",
   taglineBn: "জ্ঞান, মূল্যবোধ ও উৎকর্ষের মাধ্যমে উজ্জ্বল ভবিষ্যৎ নির্মাণ।",
-  establishedYear: "2007 (Subject to School Confirmation)",
+  establishedYear: "Subject to School Confirmation",
   category: "Private Unaided, Co-educational School",
-  address: "Balapara, New Cooch Behar",
-  district: "Cooch Behar",
+  address: "Kamakhyaguri & Uttar Kamakhyaguri, PIN 736202",
+  district: "Alipurduar",
   state: "West Bengal",
   country: "India",
   phone: "To be confirmed by School Office",
-  email: "admissions@holylightacademy.example",
+  email: "admissions@stxavierskamakhyaguri.example",
   officeHours: "Monday – Saturday, 9:00 AM – 2:30 PM (Subject to Confirmation)",
   principalName: "Principal (Name to be confirmed by School)",
   principalMessageEn:
-    "At The Holy Light Academy, we believe every child carries a unique light of curiosity and potential. Our commitment is to nurture disciplined, compassionate, and confident learners in a safe and supportive environment.",
+    "At St. Xavier's School (Kamakhyaguri), we believe every child carries a unique light of curiosity and potential. Our commitment is to nurture disciplined, compassionate, and confident learners in a safe and supportive environment.",
   principalMessageBn:
-    "দ্য হোলি লাইট অ্যাকাডেমিতে আমরা বিশ্বাস করি প্রতিটি শিশুর মধ্যেই কৌতূহল ও সম্ভাবনার এক অনন্য আলো রয়েছে। নিরাপদ ও সহায়ক পরিবেশে সুশৃঙ্খল, সহানুভূতিশীল ও আত্মবিশ্বাসী শিক্ষার্থী গড়ে তোলাই আমাদের লক্ষ্য।",
+    "সেন্ট জেভিয়ার্স স্কুল (কামাখ্যাগুড়ি)-তে আমরা বিশ্বাস করি প্রতিটি শিশুর মধ্যেই কৌতূহল ও সম্ভাবনার এক অনন্য আলো রয়েছে। নিরাপদ ও সহায়ক পরিবেশে সুশৃঙ্খল, সহানুভূতিশীল ও আত্মবিশ্বাসী শিক্ষার্থী গড়ে তোলাই আমাদের লক্ষ্য।",
   admissionsOpen: true, // Configurable from Admin Dashboard
   activeSession: "2026–27",
 };

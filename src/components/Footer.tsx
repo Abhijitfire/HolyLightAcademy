@@ -13,7 +13,7 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         <div>
           <h3 className="text-white font-bold text-lg mb-3">
-            {t("The Holy Light Academy", "দ্য হোলি লাইট অ্যাকাডেমি")}
+            {t("St. Xavier's School (Kamakhyaguri)", "সেন্ট জেভিয়ার্স স্কুল (কামাখ্যাগুড়ি)")}
           </h3>
           <p className="text-sm text-slate-400 leading-relaxed mb-4">
             {t(
@@ -59,7 +59,7 @@ export function Footer() {
           <ul className="space-y-2.5 text-sm text-slate-400">
             <li className="flex items-start gap-2">
               <MapPin className="w-4 h-4 text-gold-400 shrink-0 mt-0.5" />
-              <span>Balapara, New Cooch Behar, Cooch Behar, West Bengal, India</span>
+              <span>Kamakhyaguri &amp; Uttar Kamakhyaguri, Alipurduar, West Bengal – 736202</span>
             </li>
             <li className="flex items-center gap-2">
               <Phone className="w-4 h-4 text-gold-400 shrink-0" />
@@ -78,7 +78,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-navy-800 py-4 px-4 text-center text-xs text-slate-500">
-        © 2026 The Holy Light Academy, Balapara, New Cooch Behar. All rights reserved.
+        © 2026 St. Xavier&apos;s School, Kamakhyaguri (PIN 736202). All rights reserved.
       </div>
     </footer>
   );

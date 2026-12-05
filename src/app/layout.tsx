@@ -17,20 +17,19 @@ const bengali = Noto_Sans_Bengali({
 
 export const metadata: Metadata = {
   title: {
-    default: "The Holy Light Academy | Balapara, New Cooch Behar",
-    template: "%s | The Holy Light Academy",
+    default: "St. Xavier's School | Kamakhyaguri, Alipurduar (PIN 736202)",
+    template: "%s | St. Xavier's School (Kamakhyaguri)",
   },
   description:
-    "The Holy Light Academy in Balapara, New Cooch Behar, West Bengal — Private unaided co-educational school (Classes I–VIII) in English and Bengali medium.",
+    "St. Xavier's School in Kamakhyaguri & Uttar Kamakhyaguri, Alipurduar, West Bengal (PIN 736202) — Website, Online Admission Portal & Administration Dashboard.",
   keywords: [
-    "The Holy Light Academy Cooch Behar",
-    "School in Balapara Cooch Behar",
-    "Admission in Cooch Behar",
-    "Schools near Balapara",
-    "Primary school in Cooch Behar",
+    "St. Xavier's School Kamakhyaguri",
+    "School in Kamakhyaguri 736202",
+    "Uttar Kamakhyaguri School",
+    "Admission in Kamakhyaguri Alipurduar",
   ],
   openGraph: {
-    title: "The Holy Light Academy | Balapara, New Cooch Behar",
+    title: "St. Xavier's School | Kamakhyaguri, PIN 736202",
     description:
       "Building Bright Futures Through Knowledge, Values and Excellence.",
     type: "website",
