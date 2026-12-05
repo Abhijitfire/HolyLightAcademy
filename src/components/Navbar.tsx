@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Menu, X, Globe } from "lucide-react";
+import { Menu, X, Globe, GraduationCap } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 
 export function Navbar() {
@@ -25,11 +25,9 @@ export function Navbar() {
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo & School Name */}
           <Link href="/" className="flex items-center gap-3 group">
-            <img
-              src="/images/logo.jpg"
-              alt="The Holy Light Academy Logo"
-              className="w-11 h-11 rounded-xl object-contain bg-white border border-slate-200 p-0.5 shadow-sm"
-            />
+            <div className="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center shadow-sm group-hover:bg-royal-700 transition-colors">
+              <GraduationCap className="w-6 h-6" />
+            </div>
             <div>
               <div className="font-bold text-navy-900 text-base md:text-lg leading-tight">
                 {t("St. Xavier's School", "সেন্ট জেভিয়ার্স স্কুল")}
