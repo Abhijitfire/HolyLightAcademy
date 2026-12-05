@@ -9,6 +9,9 @@ import { X } from "lucide-react";
 const CATEGORIES = ["All", "School Events", "Annual Functions", "Sports", "Celebrations"];
 
 const GALLERY_ITEMS = [
+  { src: "/images/campus-ground.jpg", title: "School Campus & Playground", category: "School Events" },
+  { src: "/images/campus-gate.jpg", title: "School Entrance Gate", category: "School Events" },
+  { src: "/images/campus-flag.jpg", title: "Flag Hoisting & Assembly", category: "Celebrations" },
   { src: "/images/hero-annual-day.jpg", title: "Annual Day & Pre-Christmas Celebration", category: "Annual Functions" },
   { src: "/images/investiture-ceremony.jpg", title: "Investiture Ceremony 2026", category: "School Events" },
   { src: "/images/campus-assembly.jpg", title: "Campus Flag Hoisting & Assembly", category: "Celebrations" },

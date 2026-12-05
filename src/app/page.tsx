@@ -113,20 +113,15 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Campus Photography Placeholder (Replaceable via Admin CMS) */}
+            {/* Campus Photography */}
             <div className="lg:col-span-5">
               <div className="rounded-2xl bg-navy-800/80 border border-white/15 p-4 shadow-2xl">
-                <div className="aspect-[4/3] rounded-xl bg-gradient-to-tr from-navy-950 to-royal-700/50 border border-dashed border-white/25 flex flex-col items-center justify-center text-center p-6">
-                  <BookOpen className="w-12 h-12 text-gold-400 mb-3" />
-                  <p className="text-sm font-semibold text-white">
-                    {t("St. Xavier's School Campus Photo", "বিদ্যালয় প্রাঙ্গণের ছবি")}
-                  </p>
-                  <p className="text-xs text-slate-300 mt-1">
-                    {t(
-                      "Upload verified campus photo via Admin → Website CMS",
-                      "অ্যাডমিন সিএমএস থেকে বিদ্যালয়ের ছবি আপলোড করুন"
-                    )}
-                  </p>
+                <div className="aspect-[4/3] rounded-xl overflow-hidden bg-navy-950">
+                  <img
+                    src="/images/campus-ground.jpg"
+                    alt="School Campus & Playground"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 <div className="mt-4 grid grid-cols-3 gap-3 text-center">
                   <div className="bg-white/5 rounded-lg p-2.5">
