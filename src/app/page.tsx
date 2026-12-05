@@ -133,8 +133,8 @@ export default function HomePage() {
                     <div className="text-[11px] text-slate-300">{t("Medium", "মাধ্যম")}</div>
                   </div>
                   <div className="bg-white/5 rounded-lg p-2.5">
-                    <div className="text-gold-400 font-bold text-sm">2007*</div>
-                    <div className="text-[11px] text-slate-300">{t("Est. (Prov.)", "স্থাপিত")}</div>
+                    <div className="text-gold-400 font-bold text-sm">KMHS</div>
+                    <div className="text-[11px] text-slate-300">{t("Kamakhyaguri", "কামাখ্যাগুড়ি")}</div>
                   </div>
                 </div>
               </div>

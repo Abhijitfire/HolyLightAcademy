@@ -22,7 +22,7 @@ export function Footer() {
             )}
           </p>
           <p className="text-xs text-slate-500">
-            {t("Est. 2007 (Subject to school confirmation)", "স্থাপিত: ২০০৭ (বিদ্যালয় কর্তৃক নিশ্চিতকরণ সাপেক্ষ)")}
+            {t("Kamakhyaguri, Alipurduar • PIN 736202", "কামাখ্যাগুড়ি, আলিপুরদুয়ার • পিন ৭৩৬২০২")}
           </p>
         </div>
 
