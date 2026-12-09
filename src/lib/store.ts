@@ -258,3 +258,28 @@ export function saveFaculty(items: FacultyMember[]) {
     window.localStorage.setItem("hla_faculty", JSON.stringify(items));
   }
 }
+
+export interface GalleryPhoto {
+  id: string;
+  title: string;
+  category: string;
+  imageUrl: string;
+  consentVerified: boolean;
+}
+
+export function loadGalleryPhotos(): GalleryPhoto[] {
+  if (typeof window === "undefined") return [];
+  const raw = window.localStorage.getItem("hla_gallery_photos");
+  if (!raw) return [];
+  try {
+    return JSON.parse(raw) as GalleryPhoto[];
+  } catch {
+    return [];
+  }
+}
+
+export function saveGalleryPhotos(items: GalleryPhoto[]) {
+  if (typeof window !== "undefined") {
+    window.localStorage.setItem("hla_gallery_photos", JSON.stringify(items));
+  }
+}

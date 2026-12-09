@@ -32,6 +32,9 @@ import {
   FacultyMember,
   loadFaculty,
   saveFaculty,
+  GalleryPhoto,
+  loadGalleryPhotos,
+  saveGalleryPhotos,
 } from "@/lib/store";
 
 type AdminTab = "overview" | "enquiries" | "applications" | "fees" | "cms" | "settings";
@@ -61,6 +64,15 @@ export default function AdminDashboardPage() {
     setEnquiries(loadEnquiries());
     setApplications(loadApplications());
     setFacultyList(loadFaculty());
+    setUploadedGallery(
+      loadGalleryPhotos().map((p) => ({
+        id: p.id,
+        title: p.title,
+        category: p.category,
+        previewUrl: p.imageUrl,
+        consentVerified: p.consentVerified,
+      }))
+    );
   }, []);
 
   // CMS State
@@ -133,23 +145,36 @@ export default function AdminDashboardPage() {
   const handleImageSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const url = URL.createObjectURL(file);
-    setGalleryPreview(url);
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        setGalleryPreview(reader.result);
+      }
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleGalleryUpload = (e: React.FormEvent) => {
     e.preventDefault();
     if (!galleryPreview || !galleryTitle || !galleryConsent) return;
-    setUploadedGallery((prev) => [
-      {
-        id: `gal-${Date.now()}`,
-        title: galleryTitle,
-        category: galleryCategory,
-        previewUrl: galleryPreview,
-        consentVerified: galleryConsent,
-      },
-      ...prev,
-    ]);
+    const newItem: UploadedGalleryItem = {
+      id: `gal-${Date.now()}`,
+      title: galleryTitle,
+      category: galleryCategory,
+      previewUrl: galleryPreview,
+      consentVerified: galleryConsent,
+    };
+    const next = [newItem, ...uploadedGallery];
+    setUploadedGallery(next);
+    saveGalleryPhotos(
+      next.map((item): GalleryPhoto => ({
+        id: item.id,
+        title: item.title,
+        category: item.category,
+        imageUrl: item.previewUrl,
+        consentVerified: item.consentVerified,
+      }))
+    );
     setGalleryTitle("");
     setGalleryPreview(null);
     setGalleryConsent(false);

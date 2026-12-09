@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { useLanguage } from "@/components/LanguageProvider";
+import { GalleryPhoto, loadGalleryPhotos } from "@/lib/store";
 import { X, Sparkles, Palette, Music, BookOpen, TreePine, PartyPopper } from "lucide-react";
 
 const CATEGORIES = ["All", "Classroom", "Activities", "Celebrations", "Events", "Campus"];
@@ -56,9 +57,15 @@ const GALLERY_ITEMS = [
 export default function GalleryPage() {
   const { t } = useLanguage();
   const [active, setActive] = useState("All");
-  const [lightbox, setLightbox] = useState<(typeof GALLERY_ITEMS)[0] | null>(null);
+  const [uploaded, setUploaded] = useState<GalleryPhoto[]>([]);
+  const [lightbox, setLightbox] = useState<{ title: string; category: string; imageUrl?: string; icon?: React.ElementType; bg?: string } | null>(null);
 
-  const filtered = active === "All" ? GALLERY_ITEMS : GALLERY_ITEMS.filter((i) => i.category === active);
+  useEffect(() => {
+    setUploaded(loadGalleryPhotos());
+  }, []);
+
+  const filteredDemo = active === "All" ? GALLERY_ITEMS : GALLERY_ITEMS.filter((i) => i.category === active);
+  const filteredUploaded = active === "All" ? uploaded : uploaded.filter((i) => i.category === active);
 
   return (
     <div className="min-h-screen flex flex-col bg-warm-cream">
@@ -96,7 +103,22 @@ export default function GalleryPage() {
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((item) => {
+          {filteredUploaded.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => setLightbox({ title: item.title, category: item.category, imageUrl: item.imageUrl })}
+              className="group text-left bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all cursor-pointer"
+            >
+              <div className="aspect-[4/3] overflow-hidden bg-slate-100">
+                <img src={item.imageUrl} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div className="p-4">
+                <div className="text-[11px] font-bold text-coral uppercase tracking-wider">{item.category}</div>
+                <div className="font-bold text-sm text-dark-text mt-0.5">{item.title}</div>
+              </div>
+            </button>
+          ))}
+          {filteredDemo.map((item) => {
             const Icon = item.icon;
             return (
               <button
@@ -131,9 +153,13 @@ export default function GalleryPage() {
             >
               <X className="w-5 h-5" />
             </button>
-            <div className={`aspect-[4/3] bg-gradient-to-br ${lightbox.bg} flex flex-col items-center justify-center p-8`}>
-              <lightbox.icon className="w-16 h-16 text-dark-text" />
-            </div>
+            {lightbox.imageUrl ? (
+              <img src={lightbox.imageUrl} alt={lightbox.title} className="w-full max-h-[70vh] object-contain bg-black" />
+            ) : (
+              <div className={`aspect-[4/3] bg-gradient-to-br ${lightbox.bg} flex flex-col items-center justify-center p-8`}>
+                {lightbox.icon && <lightbox.icon className="w-16 h-16 text-dark-text" />}
+              </div>
+            )}
             <div className="p-5">
               <div className="text-xs font-bold text-coral uppercase">{lightbox.category}</div>
               <div className="text-base font-bold text-dark-text mt-1">{lightbox.title}</div>
