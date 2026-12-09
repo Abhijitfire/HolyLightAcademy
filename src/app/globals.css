@@ -1,23 +1,50 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-navy-950: #09182c;
-  --color-navy-900: #0f2744;
-  --color-navy-800: #16365e;
-  --color-royal-700: #1e4d8c;
-  --color-royal-600: #2563eb;
-  --color-gold-500: #d99b26;
-  --color-gold-400: #eab308;
-  --color-gold-100: #fef3c7;
-  --color-warm-white: #faf9f6;
-  --color-surface: #f3f4f6;
-  --color-charcoal: #1f2937;
+  --color-sunshine: #FFD84D;
+  --color-coral: #FF806B;
+  --color-sky: #75C9F2;
+  --color-mint: #A9DDBB;
+  --color-lavender: #C8B9F0;
+  --color-warm-cream: #FFF9EF;
+  --color-dark-text: #273044;
 
-  --font-sans: var(--font-jakarta), var(--font-bengali), system-ui, sans-serif;
+  /* Keep legacy aliases for compatibility */
+  --color-navy-950: #1b2232;
+  --color-navy-900: #273044;
+  --color-navy-800: #334155;
+  --color-royal-700: #3b82f6;
+  --color-gold-500: #FFD84D;
+  --color-gold-400: #fde047;
+  --color-warm-white: #FFF9EF;
+  --color-surface: #F8FAFC;
+  --color-charcoal: #273044;
+
+  --font-heading: var(--font-fredoka), system-ui, sans-serif;
+  --font-sans: var(--font-nunito), var(--font-bengali), system-ui, sans-serif;
 }
 
 body {
-  background-color: #faf9f6;
-  color: #1f2937;
-  font-family: var(--font-jakarta), var(--font-bengali), system-ui, sans-serif;
+  background-color: #FFF9EF;
+  color: #273044;
+  font-family: var(--font-nunito), var(--font-bengali), system-ui, sans-serif;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-fredoka), var(--font-bengali), system-ui, sans-serif;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float {
+  animation: floatSlow 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float {
+    animation: none;
+  }
 }

@@ -1,219 +1,208 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import {
-  BookOpen,
-  Monitor,
-  Trees,
-  Users,
-  ShieldCheck,
-  ArrowRight,
-  CheckCircle2,
-  MapPin,
   Sparkles,
+  ArrowRight,
   Calendar,
+  Compass,
+  Lightbulb,
+  Sprout,
+  Palette,
+  Music,
+  TreePine,
+  BookOpen,
+  Calculator,
+  Clock,
+  Quote,
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { useLanguage } from "@/components/LanguageProvider";
-import { INITIAL_SCHOOL_PROFILE } from "@/lib/store";
+
+const GARDEN_SPOTS = [
+  {
+    id: "alphabet",
+    title: "Alphabet Tree",
+    icon: BookOpen,
+    color: "bg-sunshine/30 border-sunshine text-dark-text",
+    desc: "Letters, phonics, storytelling, and early language confidence.",
+  },
+  {
+    id: "number",
+    title: "Number House",
+    icon: Calculator,
+    color: "bg-sky/30 border-sky text-dark-text",
+    desc: "Playful counting, shapes, patterns, and early numeracy.",
+  },
+  {
+    id: "colour",
+    title: "Colour Garden",
+    icon: Palette,
+    color: "bg-coral/25 border-coral text-dark-text",
+    desc: "Colours, textures, sensory play, and visual creativity.",
+  },
+  {
+    id: "nature",
+    title: "Nature Corner",
+    icon: TreePine,
+    color: "bg-mint/40 border-mint text-dark-text",
+    desc: "Environmental discovery, plants, seasons, and curiosity.",
+  },
+  {
+    id: "art",
+    title: "Art Station",
+    icon: Sparkles,
+    color: "bg-lavender/40 border-lavender text-dark-text",
+    desc: "Drawing, clay modelling, craft, and fine motor skills.",
+  },
+  {
+    id: "music",
+    title: "Music Corner",
+    icon: Music,
+    color: "bg-sunshine/25 border-sunshine text-dark-text",
+    desc: "Rhythm, rhymes, movement, and joyful expression.",
+  },
+];
 
 export default function HomePage() {
   const { t } = useLanguage();
+  const [activeSpot, setActiveSpot] = useState(GARDEN_SPOTS[0]);
 
-  const highlights = [
+  const programmes = [
     {
-      icon: BookOpen,
-      title: t("Playgroup to Senior KG", "প্লেগ্রুপ থেকে সিনিয়র কেজি"),
-      desc: t(
-        "Age-appropriate early childhood curriculum designed for joyful discovery.",
-        "শিশুদের বয়সের উপযোগী আনন্দময় প্রারম্ভিক পাঠ্যক্রম।"
-      ),
+      name: "Playgroup",
+      age: "Age eligibility: To be confirmed by center",
+      bg: "bg-sunshine/20 border-sunshine/60",
+      objectives: "Sensory play, social comfort, motor skills, and joyful routines.",
     },
     {
-      icon: Users,
-      title: t("Caring Educators", "যত্নশীল শিক্ষিকা"),
-      desc: t(
-        "Trained, warm, and attentive teachers supporting every child's pace.",
-        "প্রতিটি শিশুর যত্নে প্রশিক্ষিত ও স্নেহশীল শিক্ষিকাবৃন্দ।"
-      ),
+      name: "Nursery",
+      age: "Age eligibility: To be confirmed by center",
+      bg: "bg-sky/20 border-sky/60",
+      objectives: "Phonics readiness, pre-writing, number awareness, and creative expression.",
     },
     {
-      icon: Monitor,
-      title: t("Interactive Learning", "ইন্টারঅ্যাক্টিভ শিক্ষা"),
-      desc: t(
-        "Activity-based, audio-visual, and phonics-led foundational learning.",
-        "খেলাধুলা ও অডিও-ভিজ্যুয়াল ভিত্তিক মৌলিক শিক্ষা।"
-      ),
-    },
-    {
-      icon: Trees,
-      title: t("Safe Play Zone", "নিরাপদ খেলার পরিবেশ"),
-      desc: t(
-        "Child-safe classrooms and dedicated play areas for physical & social growth.",
-        "শিশু-নিরাপদ শ্রেণিকক্ষ ও খেলার জায়গা।"
-      ),
+      name: "Kindergarten (LKG & UKG)",
+      age: "Age eligibility: To be confirmed by center",
+      bg: "bg-mint/25 border-mint/70",
+      objectives: "Early reading, foundational numeracy, communication, and school readiness.",
     },
   ];
 
-  const whyChoose = [
-    t("Safe, disciplined, and welcoming co-educational campus", "নিরাপদ, সুশৃঙ্খল ও আনন্দদায়ক সহ-শিক্ষা পরিবেশ"),
-    t("Balanced focus on academics, values, and co-curricular growth", "পড়াশোনা, মূল্যবোধ ও সহ-পাঠ্যক্রমিক কার্যক্রমের সমন্বয়"),
-    t("Transparent digital admission & parent communication", "স্বচ্ছ ডিজিটাল ভর্তি প্রক্রিয়া ও অভিভাবক যোগাযোগ"),
-    t("Rooted in Balapara, serving New Cooch Behar families", "বালাপাড়া ও নিউ কোচবিহারের পরিবারগুলোর বিশ্বস্ত প্রতিষ্ঠান"),
+  const schedule = [
+    { time: "Morning (Editable)", title: "Welcome & Circle Time", desc: "Warm greetings, rhymes, and sharing." },
+    { time: "Mid-Morning", title: "Learning & Creative Play", desc: "Hands-on phonics, numbers, and art." },
+    { time: "Break", title: "Snack & Outdoor Play", desc: "Healthy habits and motor skill games." },
+    { time: "Afternoon", title: "Storytime & Goodbye", desc: "Stories, reflection, and happy goodbyes." },
   ];
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-warm-cream">
       <Navbar />
 
       <main className="flex-1">
-        {/* HERO SECTION */}
-        <section className="relative bg-navy-900 text-white overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-navy-950 via-navy-900 to-royal-700/80" />
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 grid lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-gold-400 text-xs font-semibold">
-                <Sparkles className="w-3.5 h-3.5" />
-                {t(
-                  `Preschool Admissions ${INITIAL_SCHOOL_PROFILE.activeSession} • Alipurduar`,
-                  `প্রিস্কুল ভর্তি ${INITIAL_SCHOOL_PROFILE.activeSession} • আলিপুরদুয়ার`
-                )}
+        {/* 3D-INSPIRED PRESCHOOL HERO */}
+        <section className="relative overflow-hidden bg-gradient-to-b from-sky/20 via-warm-cream to-warm-cream py-14 md:py-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sunshine/40 border border-sunshine text-dark-text text-xs font-bold tracking-wide">
+                <Sparkles className="w-3.5 h-3.5 text-coral" />
+                {t("WELCOME TO A WORLD OF POSSIBILITIES", "সম্ভাবনার এক নতুন জগতে স্বাগতম")}
               </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight">
-                {t(
-                  INITIAL_SCHOOL_PROFILE.taglineEn,
-                  INITIAL_SCHOOL_PROFILE.taglineBn
-                )}
+              <h1 className="text-4xl sm:text-5xl font-bold text-dark-text leading-tight">
+                {t("Little Steps Today. Big Dreams Tomorrow.", "আজকের ছোট পদক্ষেপ। আগামীর বড় স্বপ্ন।")}
               </h1>
 
-              <p className="text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
+              <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
                 {t(
-                  "Kidzee Alipurduar offers Playgroup, Nursery, Junior KG, and Senior KG in a safe, joyful, and child-friendly learning environment.",
-                  "কিডজি আলিপুরদুয়ার একটি নিরাপদ ও আনন্দময় পরিবেশে প্লেগ্রুপ, নার্সারি, জুনিয়র কেজি ও সিনিয়র কেজি শিক্ষার সুযোগ প্রদান করে।"
+                  "Every child has a wonderful story to tell. Discover a joyful learning environment where curiosity, creativity and confidence grow together.",
+                  "প্রতিটি শিশুর বলার মতো একটি সুন্দর গল্প আছে। এমন এক আনন্দময় শিক্ষার পরিবেশ আবিষ্কার করুন যেখানে কৌতূহল, সৃজনশীলতা ও আত্মবিশ্বাস একসাথে বেড়ে ওঠে।"
                 )}
               </p>
 
-              <div className="flex flex-wrap gap-4 pt-2">
+              <div className="flex flex-wrap gap-3 pt-2">
                 <Link
-                  href="/admissions/apply"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm shadow-lg transition-colors"
+                  href="/admissions/enquire"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-coral hover:bg-coral/90 text-white font-bold text-sm shadow-md hover:-translate-y-0.5 transition-all"
                 >
-                  {t("Apply for Admission", "অনলাইন আবেদন করুন")}
+                  {t("Explore Admissions", "ভর্তি সম্পর্কে জানুন")}
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
-                  href="/about"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition-colors"
+                  href="/admissions/visit"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-dark-text border-2 border-sky font-bold text-sm shadow-sm hover:-translate-y-0.5 transition-all"
                 >
-                  {t("Explore Our School", "বিদ্যালয় সম্পর্কে জানুন")}
+                  <Calendar className="w-4 h-4 text-sky" />
+                  {t("Book a School Visit", "ক্যাম্পাস ভিজিট বুক করুন")}
                 </Link>
               </div>
             </div>
 
-            {/* Campus Photography */}
-            <div className="lg:col-span-5">
-              <div className="rounded-2xl bg-navy-800/80 border border-white/15 p-4 shadow-2xl">
-                <div className="aspect-[4/3] rounded-xl overflow-hidden bg-navy-950">
-                  <img
-                    src="/images/campus-ground.jpg"
-                    alt="School Campus & Playground"
-                    className="w-full h-full object-cover"
-                  />
+            {/* Layered 3D-Style Miniature Learning Garden Illustration */}
+            <div className="lg:col-span-6">
+              <div className="relative rounded-3xl bg-white border-2 border-sunshine/60 p-6 shadow-xl">
+                <div className="grid grid-cols-3 gap-3">
+                  <div className="animate-float rounded-2xl bg-sunshine/30 p-4 text-center">
+                    <div className="text-2xl font-bold text-dark-text">A B C</div>
+                    <div className="text-xs text-slate-600 mt-1">Language</div>
+                  </div>
+                  <div className="animate-float rounded-2xl bg-sky/30 p-4 text-center" style={{ animationDelay: "0.6s" }}>
+                    <div className="text-2xl font-bold text-dark-text">1 2 3</div>
+                    <div className="text-xs text-slate-600 mt-1">Numeracy</div>
+                  </div>
+                  <div className="animate-float rounded-2xl bg-mint/40 p-4 text-center" style={{ animationDelay: "1.2s" }}>
+                    <div className="text-2xl font-bold text-dark-text">🎨 🎵</div>
+                    <div className="text-xs text-slate-600 mt-1">Creativity</div>
+                  </div>
                 </div>
-                <div className="mt-4 grid grid-cols-3 gap-3 text-center">
-                  <div className="bg-white/10 backdrop-blur rounded-xl p-2.5 border border-white/10">
-                    <div className="text-gold-400 font-bold text-sm">2 – 6 Yrs</div>
-                    <div className="text-[11px] text-slate-300">{t("Age Group", "বয়স")}</div>
+                <div className="mt-4 rounded-2xl bg-gradient-to-r from-lavender/30 via-sky/20 to-mint/30 p-5 text-center border border-slate-100">
+                  <div className="font-bold text-dark-text text-base">
+                    {t("Kidzee Alipurduar • Learning Garden", "কিডজি আলিপুরদুয়ার • লার্নিং গার্ডেন")}
                   </div>
-                  <div className="bg-white/10 backdrop-blur rounded-xl p-2.5 border border-white/10">
-                    <div className="text-gold-400 font-bold text-sm">PG – UKG</div>
-                    <div className="text-[11px] text-slate-300">{t("Programmes", "প্রোগ্রাম")}</div>
-                  </div>
-                  <div className="bg-white/10 backdrop-blur rounded-xl p-2.5 border border-white/10">
-                    <div className="text-gold-400 font-bold text-sm">Safe</div>
-                    <div className="text-[11px] text-slate-300">{t("Campus", "ক্যাম্পাস")}</div>
-                  </div>
+                  <p className="text-xs text-slate-600 mt-1">
+                    {t(
+                      "Playgroup • Nursery • Kindergarten (Subject to Center Confirmation)",
+                      "প্লেগ্রুপ • নার্সারি • কিন্ডারগার্টেন"
+                    )}
+                  </p>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 1 & 2. SCHOOL INTRODUCTION & EDUCATIONAL PHILOSOPHY */}
-        <section className="py-16 bg-warm-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-10 items-center">
-            <div className="space-y-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-royal-700">
-                {t("About Our Institution", "আমাদের প্রতিষ্ঠান")}
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-navy-900">
-                {t(
-                  "Nurturing Young Minds in New Cooch Behar",
-                  "নিউ কোচবিহারে নবীন মনের বিকাশ"
-                )}
+        {/* SECTION A: WELCOME TO KIDZEE */}
+        <section className="py-14 bg-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div className="text-center max-w-2xl mx-auto space-y-2">
+              <h2 className="text-3xl font-bold text-dark-text">
+                {t("Where Every Little Mind Shines.", "যেখানে প্রতিটি ছোট মন উজ্জ্বল হয়।")}
               </h2>
-              <p className="text-slate-600 leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-600">
                 {t(
-                  "The Holy Light Academy is dedicated to providing accessible, value-based primary and middle-school education. Our educational philosophy balances conceptual clarity with character formation, respect, and curiosity.",
-                  "দ্য হোলি লাইট অ্যাকাডেমি মূল্যবোধ-ভিত্তিক প্রাথমিক ও মাধ্যমিক শিক্ষা প্রদানে প্রতিশ্রুতিবদ্ধ। আমাদের শিক্ষা দর্শন স্পষ্ট ধারণা, চরিত্র গঠন ও কৌতূহলের সমন্বয় ঘটায়।"
-                )}
-              </p>
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-royal-700 hover:text-navy-900"
-              >
-                {t("Read our full story", "বিস্তারিত পড়ুন")}
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-
-            <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4">
-              <h3 className="font-bold text-lg text-navy-900">
-                {t("Why Choose Our School", "কেন আমাদের বিদ্যালয় বেছে নেবেন")}
-              </h3>
-              <ul className="space-y-3">
-                {whyChoose.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-3 text-sm text-slate-700">
-                    <CheckCircle2 className="w-5 h-5 text-gold-500 shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* 3 & 5. ACADEMIC PROGRAMME & FACILITIES */}
-        <section className="py-16 bg-surface">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-12">
-              <h2 className="text-2xl sm:text-3xl font-bold text-navy-900">
-                {t("Academic Highlights & Facilities", "শিক্ষা কার্যক্রম ও সুযোগ-সুবিধা")}
-              </h2>
-              <p className="text-slate-600 mt-2 text-sm sm:text-base">
-                {t(
-                  "Designed to support foundational learning, digital literacy, and physical well-being.",
-                  "মৌলিক শিক্ষা, ডিজিটাল সাক্ষরতা ও শারীরিক বিকাশের উপযোগী পরিবেশ।"
+                  "A warm, child-centric preschool concept in Alipurduar designed around curiosity, safety, and joyful early learning.",
+                  "আলিপুরদুয়ারে শিশুদের কৌতূহল, নিরাপত্তা ও আনন্দময় প্রারম্ভিক শিক্ষাকে কেন্দ্র করে তৈরি একটি আধুনিক প্রিস্কুল।"
                 )}
               </p>
             </div>
-
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {highlights.map((item, idx) => {
-                const Icon = item.icon;
+            <div className="grid md:grid-cols-3 gap-6">
+              {[
+                { icon: Compass, title: "Explore", bg: "bg-sky/20", desc: "Hands-on discovery in a safe, welcoming space." },
+                { icon: Lightbulb, title: "Discover", bg: "bg-sunshine/25", desc: "Playful activities that spark natural curiosity." },
+                { icon: Sprout, title: "Grow", bg: "bg-mint/30", desc: "Confidence, social skills, and school readiness." },
+              ].map((v) => {
+                const Icon = v.icon;
                 return (
-                  <div
-                    key={idx}
-                    className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
-                  >
-                    <div className="w-11 h-11 rounded-xl bg-navy-900/5 text-royal-700 flex items-center justify-center mb-4">
-                      <Icon className="w-6 h-6" />
+                  <div key={v.title} className="rounded-3xl p-6 bg-warm-cream border border-slate-200/80 hover:-translate-y-1 transition-transform">
+                    <div className={`w-12 h-12 rounded-2xl ${v.bg} flex items-center justify-center mb-4`}>
+                      <Icon className="w-6 h-6 text-dark-text" />
                     </div>
-                    <h3 className="font-bold text-navy-900 mb-2">{item.title}</h3>
-                    <p className="text-sm text-slate-600 leading-relaxed">{item.desc}</p>
+                    <h3 className="text-lg font-bold text-dark-text">{v.title}</h3>
+                    <p className="text-sm text-slate-600 mt-1">{v.desc}</p>
                   </div>
                 );
               })}
@@ -221,115 +210,120 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 6. PRINCIPAL'S MESSAGE */}
-        <section className="py-16 bg-white">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="bg-navy-900 text-white rounded-3xl p-8 sm:p-12 grid md:grid-cols-12 gap-8 items-center">
-              <div className="md:col-span-4 flex flex-col items-center text-center">
-                <div className="w-28 h-28 rounded-full bg-navy-800 border-2 border-gold-400 flex items-center justify-center text-gold-400 mb-3">
-                  <ShieldCheck className="w-12 h-12" />
-                </div>
-                <div className="font-bold text-sm">{INITIAL_SCHOOL_PROFILE.principalName}</div>
-                <div className="text-xs text-slate-400 mt-1">
-                  {t("The Holy Light Academy", "দ্য হোলি লাইট অ্যাকাডেমি")}
-                </div>
-              </div>
-              <div className="md:col-span-8 space-y-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-gold-400">
-                  {t("Principal's Message", "অধ্যক্ষের বার্তা")}
-                </span>
-                <blockquote className="text-base sm:text-lg text-slate-100 leading-relaxed italic">
-                  “{t(INITIAL_SCHOOL_PROFILE.principalMessageEn, INITIAL_SCHOOL_PROFILE.principalMessageBn)}”
-                </blockquote>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 7. CAMPUS GALLERY PREVIEW */}
-        <section className="py-16 bg-surface">
+        {/* SECTION B: LEARNING JOURNEY */}
+        <section className="py-14 bg-warm-cream">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-royal-700">
-                  {t("Campus Life", "ক্যাম্পাস জীবন")}
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-bold text-navy-900 mt-1">
-                  {t("Moments at The Holy Light Academy", "দ্য হোলি লাইট অ্যাকাডেমির কিছু মুহূর্ত")}
-                </h2>
+                <h2 className="text-3xl font-bold text-dark-text">{t("Our Learning Journey", "আমাদের শিক্ষার যাত্রা")}</h2>
+                <p className="text-sm text-slate-600 mt-1">{t("Proposed preschool programmes (editable by center management).", "প্রস্তাবিত প্রিস্কুল প্রোগ্রাম।")}</p>
               </div>
-              <Link href="/gallery" className="text-sm font-semibold text-royal-700 hover:text-navy-900">
-                {t("View Full Gallery →", "সম্পূর্ণ গ্যালারি দেখুন →")}
+              <Link href="/programmes" className="text-sm font-bold text-coral hover:underline">
+                {t("View All Programmes →", "সব প্রোগ্রাম দেখুন →")}
               </Link>
             </div>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              {[
-                { src: "/images/campus-assembly.jpg", title: t("Morning Assembly & Flag Hoisting", "প্রাত্যহিক সমাবেশ") },
-                { src: "/images/investiture-ceremony.jpg", title: t("Investiture Ceremony 2026", "ইনভেস্টিচার অনুষ্ঠান ২০২৬") },
-                { src: "/images/sports-students.jpg", title: t("Sports & Playground", "খেলাধুলা ও মাঠ") },
-                { src: "/images/cultural-dance.jpg", title: t("Annual Cultural Programme", "বার্ষিক সাংস্কৃতিক অনুষ্ঠান") },
-              ].map((img) => (
-                <Link key={img.src} href="/gallery" className="group rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm">
-                  <div className="aspect-[4/3] overflow-hidden">
-                    <img src={img.src} alt={img.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-                  </div>
-                  <div className="p-3 text-xs font-semibold text-navy-900 truncate">{img.title}</div>
-                </Link>
+            <div className="grid md:grid-cols-3 gap-6">
+              {programmes.map((p) => (
+                <div key={p.name} className={`rounded-3xl p-6 border-2 ${p.bg} space-y-3`}>
+                  <h3 className="text-xl font-bold text-dark-text">{p.name}</h3>
+                  <div className="text-xs font-semibold text-slate-600">{p.age}</div>
+                  <p className="text-sm text-slate-700">{p.objectives}</p>
+                  <Link href="/admissions/enquire" className="inline-block text-xs font-bold text-dark-text underline pt-2">
+                    Enquire Now →
+                  </Link>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* 8 & 9. ADMISSION INFORMATION & PARENT ENQUIRY CTA */}
-        <section className="py-16 bg-warm-white border-t border-slate-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-8">
-            <div className="space-y-3 max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-royal-700">
-                <Calendar className="w-4 h-4" />
-                {t(`Academic Session ${INITIAL_SCHOOL_PROFILE.activeSession}`, `শিক্ষাবর্ষ ${INITIAL_SCHOOL_PROFILE.activeSession}`)}
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-navy-900">
-                {t("Ready to Begin Your Child's Journey?", "আপনার সন্তানের শিক্ষাজীবন শুরু করতে প্রস্তুত?")}
-              </h2>
-              <p className="text-slate-600 text-sm sm:text-base">
-                {t(
-                  "Submit an online admission enquiry, complete the multi-step application form, or track an existing application.",
-                  "অনলাইন ভর্তির অনুসন্ধান জমা দিন, আবেদনপত্র পূরণ করুন অথবা আপনার আবেদনের বর্তমান অবস্থা দেখুন।"
-                )}
-              </p>
+        {/* SECTION D: INTERACTIVE LEARNING GARDEN */}
+        <section className="py-14 bg-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div className="text-center max-w-2xl mx-auto">
+              <h2 className="text-3xl font-bold text-dark-text">{t("Interactive Learning Garden", "ইন্টারঅ্যাক্টিভ লার্নিং গার্ডেন")}</h2>
+              <p className="text-sm text-slate-600 mt-1">Click any corner below to explore how children learn through play.</p>
             </div>
-
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/admissions/enquire"
-                className="px-5 py-3 rounded-xl border border-navy-900 text-navy-900 font-semibold text-sm hover:bg-navy-900 hover:text-white transition-colors"
-              >
-                {t("Make an Enquiry", "অনুসন্ধান করুন")}
-              </Link>
-              <Link
-                href="/admissions/apply"
-                className="px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm shadow-sm transition-colors"
-              >
-                {t("Apply Online", "অনলাইন আবেদন")}
-              </Link>
+            <div className="grid lg:grid-cols-12 gap-6 items-center">
+              <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3">
+                {GARDEN_SPOTS.map((spot) => {
+                  const Icon = spot.icon;
+                  const isActive = activeSpot.id === spot.id;
+                  return (
+                    <button
+                      key={spot.id}
+                      type="button"
+                      onClick={() => setActiveSpot(spot)}
+                      className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer ${
+                        isActive ? `${spot.color} shadow-md scale-[1.02]` : "bg-warm-cream border-slate-200 hover:border-slate-300"
+                      }`}
+                    >
+                      <Icon className="w-6 h-6 mb-2" />
+                      <div className="font-bold text-sm">{spot.title}</div>
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="lg:col-span-5 rounded-3xl p-8 bg-warm-cream border-2 border-sunshine/60 space-y-3">
+                <span className="text-xs font-bold uppercase tracking-wider text-coral">Selected Learning Corner</span>
+                <h3 className="text-2xl font-bold text-dark-text">{activeSpot.title}</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">{activeSpot.desc}</p>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* 10. CONTACT BAR */}
-        <section className="py-8 bg-surface border-t border-slate-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4 text-sm text-slate-700">
-            <div className="flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-royal-700" />
-              <span>Kamakhyaguri &amp; Uttar Kamakhyaguri, Alipurduar, West Bengal – 736202</span>
+        {/* SECTION E: A DAY AT SCHOOL */}
+        <section className="py-14 bg-warm-cream">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div className="text-center">
+              <h2 className="text-3xl font-bold text-dark-text">{t("A Day at School (Sample Schedule)", "বিদ্যালয়ে একটি দিন")}</h2>
             </div>
-            <Link href="/contact" className="font-semibold text-royal-700 hover:underline">
-              {t("View Contact Details & Directions →", "যোগাযোগ ও দিকনির্দেশনা দেখুন →")}
-            </Link>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {schedule.map((item) => (
+                <div key={item.title} className="bg-white rounded-2xl p-5 border border-slate-200 space-y-2">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-bold text-coral">
+                    <Clock className="w-3.5 h-3.5" />
+                    {item.time}
+                  </div>
+                  <h3 className="font-bold text-dark-text text-base">{item.title}</h3>
+                  <p className="text-xs text-slate-600">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION G: SAMPLE TESTIMONIALS */}
+        <section className="py-14 bg-white">
+          <div className="max-w-4xl mx-auto px-4 text-center space-y-4">
+            <Quote className="w-8 h-8 text-sunshine mx-auto" />
+            <p className="text-base sm:text-lg italic text-slate-700">
+              “Sample Parent Testimonial (Demo Mode): Verified parent testimonials can be added and published from the Admin Dashboard.”
+            </p>
+            <div className="text-xs font-bold text-slate-500">— Parent Feedback Placeholder</div>
+          </div>
+        </section>
+
+        {/* SECTION H: ADMISSION CTA */}
+        <section className="py-14 bg-gradient-to-r from-sunshine/30 via-coral/15 to-sky/25">
+          <div className="max-w-5xl mx-auto px-4 text-center space-y-5">
+            <h2 className="text-3xl font-bold text-dark-text">
+              {t("Ready to Begin Your Child's Learning Journey?", "আপনার সন্তানের শিক্ষাজীবন শুরু করতে প্রস্তুত?")}
+            </h2>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Link href="/admissions/enquire" className="px-6 py-3.5 rounded-2xl bg-coral text-white font-bold text-sm shadow-md">
+                {t("Enquire for Admission", "ভর্তির অনুসন্ধান করুন")}
+              </Link>
+              <Link href="/admissions/visit" className="px-6 py-3.5 rounded-2xl bg-white text-dark-text border border-slate-300 font-bold text-sm">
+                {t("Book a School Visit", "ক্যাম্পাস ভিজিট বুক করুন")}
+              </Link>
+            </div>
           </div>
         </section>
       </main>
 
+      <WhatsAppButton />
       <Footer />
     </div>
   );

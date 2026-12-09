@@ -46,7 +46,7 @@ export default function FacilitiesPage() {
             {t("Campus Facilities", "ক্যাম্পাস সুবিধা")}
           </span>
           <h1 className="text-3xl font-bold text-navy-900 mt-1">
-            {t("Facilities at The Holy Light Academy", "দ্য হোলি লাইট অ্যাকাডেমির সুযোগ-সুবিধা")}
+            {t("Facilities at Kidzee Alipurduar", "কিডজি আলিপুরদুয়ারের সুযোগ-সুবিধা")}
           </h1>
         </div>
 

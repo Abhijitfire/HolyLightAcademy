@@ -27,7 +27,7 @@ const INITIAL_FORM = {
   villageLocality: "",
   postOffice: "",
   policeStation: "",
-  district: "Cooch Behar",
+  district: "Alipurduar",
   state: "West Bengal",
   pinCode: "",
   photoFile: "",
@@ -314,7 +314,7 @@ export default function ApplyPage() {
               </label>
               <label className="flex items-start gap-3 text-sm text-slate-700 cursor-pointer">
                 <input type="checkbox" checked={form.privacyConsent} onChange={(e) => setForm({ ...form, privacyConsent: e.target.checked })} className="mt-1" />
-                <span>{t("I consent to The Holy Light Academy processing this data for admission purposes.", "ভর্তি প্রক্রিয়ার জন্য তথ্য ব্যবহারের সম্মতি প্রদান করছি।")}</span>
+                <span>{t("I consent to Kidzee Alipurduar processing this data for admission purposes.", "ভর্তি প্রক্রিয়ার জন্য তথ্য ব্যবহারের সম্মতি প্রদান করছি।")}</span>
               </label>
             </div>
           )}

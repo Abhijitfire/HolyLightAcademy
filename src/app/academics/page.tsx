@@ -19,7 +19,7 @@ export default function AcademicsPage() {
             {t("Academics", "শিক্ষা কার্যক্রম")}
           </span>
           <h1 className="text-3xl font-bold text-navy-900">
-            {t("Academic Programme (Classes I – VIII)", "শিক্ষা কার্যক্রম (প্রথম – অষ্টম শ্রেণি)")}
+            {t("Preschool Programmes (Playgroup – Senior KG)", "প্রিস্কুল প্রোগ্রাম (প্লেগ্রুপ – সিনিয়র কেজি)")}
           </h1>
           <p className="text-slate-600 max-w-2xl text-sm sm:text-base">
             {t(

@@ -35,7 +35,7 @@ export default function ContactPage() {
                 <MapPin className="w-5 h-5 text-royal-700 shrink-0 mt-0.5" />
                 <div>
                   <div className="font-semibold text-sm text-navy-900">{t("Address", "ঠিকানা")}</div>
-                  <div className="text-sm text-slate-600">Balapara, New Cooch Behar, Cooch Behar, West Bengal, India</div>
+                  <div className="text-sm text-slate-600">Alipurduar, West Bengal, India</div>
                 </div>
               </div>
               <div className="flex items-start gap-3">
@@ -62,7 +62,7 @@ export default function ContactPage() {
             </div>
 
             <a
-              href="https://maps.google.com/?q=Balapara+New+Cooch+Behar+West+Bengal"
+              href="https://maps.google.com/?q=Kidzee+Alipurduar+West+Bengal"
               target="_blank"
               rel="noreferrer"
               className="block text-center w-full py-3 rounded-xl bg-navy-900 text-white font-semibold text-sm hover:bg-royal-700 transition-colors"
@@ -77,7 +77,7 @@ export default function ContactPage() {
                 <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
                 <h2 className="text-xl font-bold text-navy-900">{t("Message Received", "বার্তা গৃহীত হয়েছে")}</h2>
                 <p className="text-sm text-slate-600">
-                  {t("Thank you for contacting The Holy Light Academy. Our office will respond shortly.", "যোগাযোগের জন্য ধন্যবাদ। আমাদের অফিস শীঘ্রই উত্তর দেবে।")}
+                  {t("Thank you for contacting Kidzee Alipurduar. Our office will respond shortly.", "যোগাযোগের জন্য ধন্যবাদ। আমাদের অফিস শীঘ্রই উত্তর দেবে।")}
                 </p>
               </div>
             ) : (

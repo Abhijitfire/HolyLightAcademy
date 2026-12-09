@@ -41,7 +41,7 @@ export default function AdmissionsInfoPage() {
             </h1>
             <p className="text-slate-300 text-sm max-w-xl">
               {INITIAL_SCHOOL_PROFILE.admissionsOpen
-                ? t("Online enquiries and applications are currently open for Classes I–VIII.", "প্রথম থেকে অষ্টম শ্রেণির জন্য অনলাইন অনুসন্ধান ও আবেদন চলছে।")
+                ? t("Online enquiries and applications are currently open for Playgroup to Senior KG.", "প্লেগ্রুপ থেকে সিনিয়র কেজির জন্য অনলাইন অনুসন্ধান ও আবেদন চলছে।")
                 : t("Admissions are currently closed. Please check back or contact the school office.", "বর্তমানে ভর্তি বন্ধ আছে। অনুগ্রহ করে বিদ্যালয় অফিসে যোগাযোগ করুন।")}
             </p>
           </div>

@@ -39,7 +39,7 @@ export default function GalleryPage() {
             {t("Campus Gallery", "ক্যাম্পাস গ্যালারি")}
           </span>
           <h1 className="text-3xl font-bold text-navy-900 mt-1">
-            {t("Life at The Holy Light Academy", "দ্য হোলি লাইট অ্যাকাডেমির মুহূর্তসমূহ")}
+            {t("Life at Kidzee Alipurduar", "কিডজি আলিপুরদুয়ারের মুহূর্তসমূহ")}
           </h1>
           <p className="text-slate-600 text-sm mt-2">
             {t(

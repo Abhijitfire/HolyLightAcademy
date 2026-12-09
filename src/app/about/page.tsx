@@ -26,12 +26,12 @@ export default function AboutPage() {
             {t("About Us", "আমাদের সম্পর্কে")}
           </span>
           <h1 className="text-3xl sm:text-4xl font-bold text-navy-900">
-            {t("The Holy Light Academy", "দ্য হোলি লাইট অ্যাকাডেমি")}
+            {t("Kidzee Alipurduar", "কিডজি আলিপুরদুয়ার")}
           </h1>
           <p className="text-slate-600 leading-relaxed">
             {t(
-              `Located in Balapara, New Cooch Behar, West Bengal, The Holy Light Academy is a private unaided, co-educational school (Established: ${INITIAL_SCHOOL_PROFILE.establishedYear}) serving students from Class I to Class VIII in both English and Bengali medium.`,
-              `বালাপাড়া, নিউ কোচবিহার, পশ্চিমবঙ্গে অবস্থিত দ্য হোলি লাইট অ্যাকাডেমি একটি বেসরকারি সহ-শিক্ষা বিদ্যালয়, যেখানে ইংরেজি ও বাংলা মাধ্যমে প্রথম থেকে অষ্টম শ্রেণি পর্যন্ত পাঠদান করা হয়।`
+              `Located in Alipurduar, West Bengal, Kidzee Alipurduar is a preschool and early learning center (${INITIAL_SCHOOL_PROFILE.establishedYear}) offering Playgroup, Nursery, Junior KG, and Senior KG.`,
+              `আলিপুরদুয়ার, পশ্চিমবঙ্গে অবস্থিত কিডজি আলিপুরদুয়ার একটি প্রিস্কুল ও প্রারম্ভিক শিক্ষাকেন্দ্র, যেখানে প্লেগ্রুপ, নার্সারি, জুনিয়র কেজি ও সিনিয়র কেজি পড়ানো হয়।`
             )}
           </p>
         </div>

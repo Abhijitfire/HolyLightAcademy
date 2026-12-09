@@ -17,8 +17,8 @@ export function Footer() {
           </h3>
           <p className="text-sm text-slate-400 leading-relaxed mb-4">
             {t(
-              "Private unaided, co-educational school (Classes I–VIII) in English and Bengali medium.",
-              "ইংরেজি ও বাংলা মাধ্যমে পরিচালিত বেসরকারি সহ-শিক্ষা বিদ্যালয় (প্রথম থেকে অষ্টম শ্রেণি)।"
+              "Preschool & Early Learning Center (Playgroup to Senior KG) in Alipurduar, West Bengal.",
+              "আলিপুরদুয়ারে প্লেগ্রুপ থেকে সিনিয়র কেজি পর্যন্ত প্রিস্কুল ও প্রারম্ভিক শিক্ষাকেন্দ্র।"
             )}
           </p>
           <p className="text-xs text-slate-500">

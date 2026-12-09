@@ -168,7 +168,7 @@ export default function AdminDashboardPage() {
         <div className="max-w-md w-full bg-white rounded-3xl border border-slate-200 p-8 shadow-sm space-y-6">
           <div className="text-center space-y-1">
             <h1 className="text-2xl font-bold text-navy-900">Admin Portal Login</h1>
-            <p className="text-xs text-slate-500">The Holy Light Academy • Staff Access Only</p>
+            <p className="text-xs text-slate-500">Kidzee Alipurduar • Staff Access Only</p>
           </div>
           <form
             onSubmit={(e) => {
@@ -251,7 +251,7 @@ export default function AdminDashboardPage() {
       {/* Desktop Sidebar */}
       <aside className="w-64 bg-navy-950 text-slate-300 hidden md:flex flex-col shrink-0">
         <div className="p-6 border-b border-navy-800">
-          <div className="text-white font-bold text-base">The Holy Light Academy</div>
+          <div className="text-white font-bold text-base">Kidzee Alipurduar</div>
           <div className="text-xs text-gold-400 mt-0.5">Admission & CMS Portal</div>
         </div>
         <nav className="flex-1 p-4 space-y-1">

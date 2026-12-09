@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Noto_Sans_Bengali } from "next/font/google";
+import { Fredoka, Nunito, Noto_Sans_Bengali } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { Analytics } from "@vercel/analytics/next";
 
-const jakarta = Plus_Jakarta_Sans({
+const fredoka = Fredoka({
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  variable: "--font-fredoka",
+  display: "swap",
+});
+
+const nunito = Nunito({
+  subsets: ["latin"],
+  variable: "--font-nunito",
   display: "swap",
 });
 
@@ -18,11 +24,11 @@ const bengali = Noto_Sans_Bengali({
 
 export const metadata: Metadata = {
   title: {
-    default: "Kidzee Alipurduar | Preschool Website & Parent Enquiries",
+    default: "Kidzee Alipurduar | Little Steps Today. Big Dreams Tomorrow.",
     template: "%s | Kidzee Alipurduar",
   },
   description:
-    "Kidzee Alipurduar — Preschool website, Playgroup to Senior KG admissions, and parent enquiry portal in Alipurduar, West Bengal.",
+    "Kidzee Alipurduar — Preschool & Early Childhood Education in Alipurduar, West Bengal. Explore programmes, book a campus visit, or submit an admission enquiry.",
   keywords: [
     "Kidzee Alipurduar",
     "Preschool in Alipurduar",
@@ -30,9 +36,9 @@ export const metadata: Metadata = {
     "Nursery admission Alipurduar",
   ],
   openGraph: {
-    title: "Kidzee Alipurduar | Preschool & Parent Enquiries",
+    title: "Kidzee Alipurduar | Little Steps Today. Big Dreams Tomorrow.",
     description:
-      "Nurturing Happy, Curious & Confident Young Learners.",
+      "Every child has a wonderful story to tell. Discover a joyful learning environment where curiosity, creativity and confidence grow together.",
     type: "website",
     locale: "en_IN",
   },
@@ -46,9 +52,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} ${bengali.variable} h-full antialiased scroll-smooth`}
+      className={`${fredoka.variable} ${nunito.variable} ${bengali.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col bg-warm-white text-charcoal">
+      <body className="min-h-full flex flex-col bg-warm-cream text-dark-text">
         <LanguageProvider>{children}</LanguageProvider>
         <Analytics />
       </body>
