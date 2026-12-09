@@ -29,6 +29,9 @@ import {
   saveEnquiries,
   loadApplications,
   saveApplications,
+  FacultyMember,
+  loadFaculty,
+  saveFaculty,
 } from "@/lib/store";
 
 type AdminTab = "overview" | "enquiries" | "applications" | "fees" | "cms" | "settings";
@@ -57,6 +60,7 @@ export default function AdminDashboardPage() {
   useEffect(() => {
     setEnquiries(loadEnquiries());
     setApplications(loadApplications());
+    setFacultyList(loadFaculty());
   }, []);
 
   // CMS State
@@ -71,6 +75,14 @@ export default function AdminDashboardPage() {
   const [galleryConsent, setGalleryConsent] = useState(false);
   const [galleryPreview, setGalleryPreview] = useState<string | null>(null);
   const [uploadedGallery, setUploadedGallery] = useState<UploadedGalleryItem[]>([]);
+
+  // Faculty Management State
+  const [facultyList, setFacultyList] = useState<FacultyMember[]>([]);
+  const [facName, setFacName] = useState("");
+  const [facDesignation, setFacDesignation] = useState("");
+  const [facSubject, setFacSubject] = useState("");
+  const [facQualification, setFacQualification] = useState("");
+  const [facPhoto, setFacPhoto] = useState<string | undefined>(undefined);
 
   const updateEnquiryStatus = (id: string, status: EnquiryStatus) => {
     setEnquiries((prev) => {
@@ -584,6 +596,79 @@ export default function AdminDashboardPage() {
                       <div key={item.id} className="rounded-xl border border-slate-200 overflow-hidden">
                         <img src={item.previewUrl} alt={item.title} className="h-28 w-full object-cover" />
                         <div className="p-2 text-xs font-semibold text-navy-900 truncate">{item.title}</div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Faculty Management */}
+              <div className="bg-white p-6 rounded-2xl border border-slate-200 space-y-4">
+                <h2 className="font-bold text-navy-900">Faculty Profiles (Publish to /faculty)</h2>
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    if (!facName || !facDesignation) return;
+                    const next: FacultyMember[] = [
+                      {
+                        id: `fac-${Date.now()}`,
+                        name: facName,
+                        designation: facDesignation,
+                        subject: facSubject,
+                        qualification: facQualification,
+                        photoUrl: facPhoto,
+                        isPublished: true,
+                      },
+                      ...facultyList,
+                    ];
+                    setFacultyList(next);
+                    saveFaculty(next);
+                    setFacName("");
+                    setFacDesignation("");
+                    setFacSubject("");
+                    setFacQualification("");
+                    setFacPhoto(undefined);
+                  }}
+                  className="grid sm:grid-cols-2 gap-3"
+                >
+                  <input required placeholder="Teacher Name *" value={facName} onChange={(e) => setFacName(e.target.value)} className="px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+                  <input required placeholder="Designation (e.g. Preschool Educator) *" value={facDesignation} onChange={(e) => setFacDesignation(e.target.value)} className="px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+                  <input placeholder="Subject / Area" value={facSubject} onChange={(e) => setFacSubject(e.target.value)} className="px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+                  <input placeholder="Qualification" value={facQualification} onChange={(e) => setFacQualification(e.target.value)} className="px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+                  <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-3">
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => {
+                        const f = e.target.files?.[0];
+                        if (f) setFacPhoto(URL.createObjectURL(f));
+                      }}
+                      className="text-xs text-slate-600"
+                    />
+                    <button type="submit" className="px-5 py-2 rounded-xl bg-navy-900 text-white text-xs font-semibold cursor-pointer">
+                      Add &amp; Publish Teacher
+                    </button>
+                  </div>
+                </form>
+
+                {facultyList.length > 0 && (
+                  <div className="pt-3 border-t border-slate-100 space-y-2">
+                    {facultyList.map((f) => (
+                      <div key={f.id} className="flex items-center justify-between p-3 rounded-xl bg-surface text-xs">
+                        <div>
+                          <strong className="text-navy-900">{f.name}</strong> — {f.designation}
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const next = facultyList.filter((item) => item.id !== f.id);
+                            setFacultyList(next);
+                            saveFaculty(next);
+                          }}
+                          className="text-rose-600 font-semibold cursor-pointer"
+                        >
+                          Remove
+                        </button>
                       </div>
                     ))}
                   </div>

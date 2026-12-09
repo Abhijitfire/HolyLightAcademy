@@ -231,3 +231,30 @@ export function saveApplications(items: AdmissionApplication[]) {
     window.localStorage.setItem("hla_applications", JSON.stringify(items));
   }
 }
+
+export interface FacultyMember {
+  id: string;
+  name: string;
+  designation: string;
+  subject: string;
+  qualification: string;
+  photoUrl?: string;
+  isPublished: boolean;
+}
+
+export function loadFaculty(): FacultyMember[] {
+  if (typeof window === "undefined") return [];
+  const raw = window.localStorage.getItem("hla_faculty");
+  if (!raw) return [];
+  try {
+    return JSON.parse(raw) as FacultyMember[];
+  } catch {
+    return [];
+  }
+}
+
+export function saveFaculty(items: FacultyMember[]) {
+  if (typeof window !== "undefined") {
+    window.localStorage.setItem("hla_faculty", JSON.stringify(items));
+  }
+}
