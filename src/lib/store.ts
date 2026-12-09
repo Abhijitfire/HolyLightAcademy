@@ -99,36 +99,32 @@ export interface AdmissionApplication {
 }
 
 export const INITIAL_SCHOOL_PROFILE: SchoolProfile = {
-  name: "Kamakhyaguri Mission High School",
-  taglineEn: "Building Bright Futures Through Knowledge, Values and Excellence.",
-  taglineBn: "জ্ঞান, মূল্যবোধ ও উৎকর্ষের মাধ্যমে উজ্জ্বল ভবিষ্যৎ নির্মাণ।",
-  establishedYear: "Subject to School Confirmation",
-  category: "Co-educational High School",
-  address: "Kamakhyaguri & Uttar Kamakhyaguri, PIN 736202",
+  name: "Kidzee Alipurduar",
+  taglineEn: "Nurturing Happy, Curious & Confident Young Learners.",
+  taglineBn: "আনন্দময় ও আত্মবিশ্বাসী শিশুদের সুন্দর ভবিষ্যৎ নির্মাণ।",
+  establishedYear: "Subject to Center Confirmation",
+  category: "Preschool & Early Learning Center",
+  address: "Alipurduar, West Bengal",
   district: "Alipurduar",
   state: "West Bengal",
   country: "India",
-  phone: "To be confirmed by School Office",
-  email: "admissions@kmhs.example",
-  officeHours: "Monday – Saturday, 9:00 AM – 2:30 PM (Subject to Confirmation)",
-  principalName: "Headmaster / Principal (Name to be confirmed by School)",
+  phone: "To be confirmed by Center Office",
+  email: "admissions@kidzeealipurduar.example",
+  officeHours: "Monday – Saturday, 9:00 AM – 2:00 PM (Subject to Confirmation)",
+  principalName: "Center Head (Name to be confirmed)",
   principalMessageEn:
-    "At Kamakhyaguri Mission High School, we believe every student carries a unique light of curiosity and potential. Our commitment is to nurture disciplined, compassionate, and confident learners in a safe and supportive environment.",
+    "At Kidzee Alipurduar, we provide a warm, safe, and playful early-learning environment where every child's curiosity, creativity, and foundational skills blossom.",
   principalMessageBn:
-    "কামাখ্যাগুড়ি মিশন হাই স্কুলে আমরা বিশ্বাস করি প্রতিটি শিক্ষার্থীর মধ্যেই কৌতূহল ও সম্ভাবনার এক অনন্য আলো রয়েছে। নিরাপদ ও সহায়ক পরিবেশে সুশৃঙ্খল, সহানুভূতিশীল ও আত্মবিশ্বাসী শিক্ষার্থী গড়ে তোলাই আমাদের লক্ষ্য।",
+    "কিডজি আলিপুরদুয়ারে আমরা একটি নিরাপদ, উষ্ণ ও আনন্দময় প্রারম্ভিক শিক্ষার পরিবেশ প্রদান করি, যেখানে প্রতিটি শিশুর কৌতূহল ও সৃজনশীলতা বিকশিত হয়।",
   admissionsOpen: true, // Configurable from Admin Dashboard
   activeSession: "2026–27",
 };
 
 export const CONFIGURABLE_CLASSES = [
-  "Class I",
-  "Class II",
-  "Class III",
-  "Class IV",
-  "Class V",
-  "Class VI",
-  "Class VII",
-  "Class VIII",
+  "Playgroup",
+  "Nursery",
+  "Junior KG (LKG)",
+  "Senior KG (UKG)",
 ];
 
 export const DEMO_ENQUIRIES: AdmissionEnquiry[] = [

@@ -25,34 +25,34 @@ export default function HomePage() {
   const highlights = [
     {
       icon: BookOpen,
-      title: t("Classes I to VIII", "প্রথম থেকে অষ্টম শ্রেণি"),
+      title: t("Playgroup to Senior KG", "প্লেগ্রুপ থেকে সিনিয়র কেজি"),
       desc: t(
-        "Structured primary and middle-school curriculum (UDISE+ 2025–26 profile).",
-        "সুসংগঠিত প্রাথমিক ও মাধ্যমিক স্তরের পাঠ্যক্রম।"
+        "Age-appropriate early childhood curriculum designed for joyful discovery.",
+        "শিশুদের বয়সের উপযোগী আনন্দময় প্রারম্ভিক পাঠ্যক্রম।"
       ),
     },
     {
       icon: Users,
-      title: t("English & Bengali Medium", "ইংরেজি ও বাংলা মাধ্যম"),
+      title: t("Caring Educators", "যত্নশীল শিক্ষিকা"),
       desc: t(
-        "Bilingual learning environment fostering strong foundational literacy.",
-        "শক্তিশালী ভিত্তি গঠনের জন্য দ্বিভাষিক শিক্ষার পরিবেশ।"
+        "Trained, warm, and attentive teachers supporting every child's pace.",
+        "প্রতিটি শিশুর যত্নে প্রশিক্ষিত ও স্নেহশীল শিক্ষিকাবৃন্দ।"
       ),
     },
     {
       icon: Monitor,
-      title: t("Smart-Class & Computer Lab", "স্মার্ট-ক্লাস ও কম্পিউটার ল্যাব"),
+      title: t("Interactive Learning", "ইন্টারঅ্যাক্টিভ শিক্ষা"),
       desc: t(
-        "ICT-enabled classrooms with computer and internet facilities.",
-        "কম্পিউটার ও ইন্টারনেট সুবিধাসহ আইসিটি-সমৃদ্ধ শ্রেণিকক্ষ।"
+        "Activity-based, audio-visual, and phonics-led foundational learning.",
+        "খেলাধুলা ও অডিও-ভিজ্যুয়াল ভিত্তিক মৌলিক শিক্ষা।"
       ),
     },
     {
       icon: Trees,
-      title: t("Library & Playground", "গ্রন্থাগার ও খেলার মাঠ"),
+      title: t("Safe Play Zone", "নিরাপদ খেলার পরিবেশ"),
       desc: t(
-        "Dedicated reading resources and outdoor space for holistic growth.",
-        "সার্বিক বিকাশের জন্য গ্রন্থাগার ও খেলার মাঠ।"
+        "Child-safe classrooms and dedicated play areas for physical & social growth.",
+        "শিশু-নিরাপদ শ্রেণিকক্ষ ও খেলার জায়গা।"
       ),
     },
   ];
@@ -77,8 +77,8 @@ export default function HomePage() {
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-gold-400 text-xs font-semibold">
                 <Sparkles className="w-3.5 h-3.5" />
                 {t(
-                  `Admissions ${INITIAL_SCHOOL_PROFILE.activeSession} • Kamakhyaguri, PIN 736202`,
-                  `ভর্তি ${INITIAL_SCHOOL_PROFILE.activeSession} • কামাখ্যাগুড়ি, পিন ৭৩৬২০২`
+                  `Preschool Admissions ${INITIAL_SCHOOL_PROFILE.activeSession} • Alipurduar`,
+                  `প্রিস্কুল ভর্তি ${INITIAL_SCHOOL_PROFILE.activeSession} • আলিপুরদুয়ার`
                 )}
               </div>
 
@@ -91,8 +91,8 @@ export default function HomePage() {
 
               <p className="text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
                 {t(
-                  "Kamakhyaguri Mission High School in Kamakhyaguri, Alipurduar (PIN 736202) — nurturing disciplined, confident learners in English and Bengali medium.",
-                  "কামাখ্যাগুড়ি মিশন হাই স্কুল, কামাখ্যাগুড়ি, আলিপুরদুয়ার (পিন ৭৩৬২০২) — ইংরেজি ও বাংলা মাধ্যমে সুশৃঙ্খল ও আত্মবিশ্বাসী শিক্ষার্থী গড়ে তোলার বিশ্বস্ত প্রতিষ্ঠান।"
+                  "Kidzee Alipurduar offers Playgroup, Nursery, Junior KG, and Senior KG in a safe, joyful, and child-friendly learning environment.",
+                  "কিডজি আলিপুরদুয়ার একটি নিরাপদ ও আনন্দময় পরিবেশে প্লেগ্রুপ, নার্সারি, জুনিয়র কেজি ও সিনিয়র কেজি শিক্ষার সুযোগ প্রদান করে।"
                 )}
               </p>
 
@@ -124,17 +124,17 @@ export default function HomePage() {
                   />
                 </div>
                 <div className="mt-4 grid grid-cols-3 gap-3 text-center">
-                  <div className="bg-white/5 rounded-lg p-2.5">
-                    <div className="text-gold-400 font-bold text-sm">I – VIII</div>
-                    <div className="text-[11px] text-slate-300">{t("Classes", "শ্রেণি")}</div>
+                  <div className="bg-white/10 backdrop-blur rounded-xl p-2.5 border border-white/10">
+                    <div className="text-gold-400 font-bold text-sm">2 – 6 Yrs</div>
+                    <div className="text-[11px] text-slate-300">{t("Age Group", "বয়স")}</div>
                   </div>
-                  <div className="bg-white/5 rounded-lg p-2.5">
-                    <div className="text-gold-400 font-bold text-sm">EN / BN</div>
-                    <div className="text-[11px] text-slate-300">{t("Medium", "মাধ্যম")}</div>
+                  <div className="bg-white/10 backdrop-blur rounded-xl p-2.5 border border-white/10">
+                    <div className="text-gold-400 font-bold text-sm">PG – UKG</div>
+                    <div className="text-[11px] text-slate-300">{t("Programmes", "প্রোগ্রাম")}</div>
                   </div>
-                  <div className="bg-white/5 rounded-lg p-2.5">
-                    <div className="text-gold-400 font-bold text-sm">KMHS</div>
-                    <div className="text-[11px] text-slate-300">{t("Kamakhyaguri", "কামাখ্যাগুড়ি")}</div>
+                  <div className="bg-white/10 backdrop-blur rounded-xl p-2.5 border border-white/10">
+                    <div className="text-gold-400 font-bold text-sm">Safe</div>
+                    <div className="text-[11px] text-slate-300">{t("Campus", "ক্যাম্পাস")}</div>
                   </div>
                 </div>
               </div>
@@ -207,7 +207,7 @@ export default function HomePage() {
                 return (
                   <div
                     key={idx}
-                    className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-shadow"
+                    className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
                   >
                     <div className="w-11 h-11 rounded-xl bg-navy-900/5 text-royal-700 flex items-center justify-center mb-4">
                       <Icon className="w-6 h-6" />

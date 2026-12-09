@@ -18,21 +18,21 @@ const bengali = Noto_Sans_Bengali({
 
 export const metadata: Metadata = {
   title: {
-    default: "Kamakhyaguri Mission High School | Alipurduar (PIN 736202)",
-    template: "%s | Kamakhyaguri Mission High School",
+    default: "Kidzee Alipurduar | Preschool Website & Parent Enquiries",
+    template: "%s | Kidzee Alipurduar",
   },
   description:
-    "Kamakhyaguri Mission High School in Kamakhyaguri, Alipurduar, West Bengal (PIN 736202) — Website, Online Admission Portal & Administration Dashboard.",
+    "Kidzee Alipurduar — Preschool website, Playgroup to Senior KG admissions, and parent enquiry portal in Alipurduar, West Bengal.",
   keywords: [
-    "Kamakhyaguri Mission High School",
-    "School in Kamakhyaguri 736202",
-    "Uttar Kamakhyaguri School",
-    "Admission in Kamakhyaguri Alipurduar",
+    "Kidzee Alipurduar",
+    "Preschool in Alipurduar",
+    "Play school in Alipurduar",
+    "Nursery admission Alipurduar",
   ],
   openGraph: {
-    title: "Kamakhyaguri Mission High School | PIN 736202",
+    title: "Kidzee Alipurduar | Preschool & Parent Enquiries",
     description:
-      "Building Bright Futures Through Knowledge, Values and Excellence.",
+      "Nurturing Happy, Curious & Confident Young Learners.",
     type: "website",
     locale: "en_IN",
   },
