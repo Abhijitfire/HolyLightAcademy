@@ -62,6 +62,9 @@ export default function GalleryPage() {
 
   useEffect(() => {
     setUploaded(loadGalleryPhotos());
+    const onStorage = () => setUploaded(loadGalleryPhotos());
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
   }, []);
 
   const filteredDemo = active === "All" ? GALLERY_ITEMS : GALLERY_ITEMS.filter((i) => i.category === active);
