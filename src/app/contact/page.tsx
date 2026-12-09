@@ -49,7 +49,7 @@ export default function ContactPage() {
                 <Mail className="w-5 h-5 text-royal-700 shrink-0 mt-0.5" />
                 <div>
                   <div className="font-semibold text-sm text-navy-900">{t("Email", "ইমেইল")}</div>
-                  <div className="text-sm text-slate-600">admissions@holylightacademy.example</div>
+                  <div className="text-sm text-slate-600">admissions@kidzeealipurduar.example</div>
                 </div>
               </div>
               <div className="flex items-start gap-3">

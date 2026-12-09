@@ -59,15 +59,15 @@ export function Footer() {
           <ul className="space-y-2.5 text-sm text-slate-400">
             <li className="flex items-start gap-2">
               <MapPin className="w-4 h-4 text-gold-400 shrink-0 mt-0.5" />
-              <span>Kamakhyaguri &amp; Uttar Kamakhyaguri, Alipurduar, West Bengal – 736202</span>
+              <span>Alipurduar, West Bengal, India</span>
             </li>
             <li className="flex items-center gap-2">
               <Phone className="w-4 h-4 text-gold-400 shrink-0" />
-              <span>{t("To be confirmed by School Office", "বিদ্যালয় অফিস কর্তৃক নিশ্চিত হবে")}</span>
+              <span>{t("To be confirmed by Center Office", "কেন্দ্র অফিস কর্তৃক নিশ্চিত হবে")}</span>
             </li>
             <li className="flex items-center gap-2">
               <Mail className="w-4 h-4 text-gold-400 shrink-0" />
-              <span>admissions@holylightacademy.example</span>
+              <span>admissions@kidzeealipurduar.example</span>
             </li>
             <li className="flex items-center gap-2">
               <Clock className="w-4 h-4 text-gold-400 shrink-0" />

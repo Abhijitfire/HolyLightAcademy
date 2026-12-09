@@ -25,9 +25,11 @@ export function Navbar() {
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo & School Name */}
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center shadow-sm group-hover:bg-royal-700 transition-colors">
-              <GraduationCap className="w-6 h-6" />
-            </div>
+            <img
+              src="/images/kidzee-logo.svg"
+              alt="Kidzee Alipurduar Logo"
+              className="w-10 h-10 rounded-xl shadow-sm group-hover:scale-105 transition-transform"
+            />
             <div>
               <div className="font-bold text-navy-900 text-base md:text-lg leading-tight">
                 {t("Kidzee Alipurduar", "কিডজি আলিপুরদুয়ার")}
