@@ -42,7 +42,7 @@ export default function ContactPage() {
                 <Phone className="w-5 h-5 text-royal-700 shrink-0 mt-0.5" />
                 <div>
                   <div className="font-semibold text-sm text-navy-900">{t("Phone", "ফোন")}</div>
-                  <div className="text-sm text-slate-600">{t("To be confirmed by School Office", "বিদ্যালয় অফিস কর্তৃক নিশ্চিত হবে")}</div>
+                  <div className="text-sm text-slate-600">+91 98324 74747</div>
                 </div>
               </div>
               <div className="flex items-start gap-3">

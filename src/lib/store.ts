@@ -108,7 +108,7 @@ export const INITIAL_SCHOOL_PROFILE: SchoolProfile = {
   district: "Alipurduar",
   state: "West Bengal",
   country: "India",
-  phone: "To be confirmed by Center Office",
+  phone: "+91 98324 74747",
   email: "admissions@kidzeealipurduar.example",
   officeHours: "Monday – Saturday, 9:00 AM – 2:00 PM (Subject to Confirmation)",
   principalName: "Center Head (Name to be confirmed)",

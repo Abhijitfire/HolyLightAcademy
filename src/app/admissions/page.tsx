@@ -56,7 +56,7 @@ export default function AdmissionsInfoPage() {
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-2 gap-8 items-start">
           <div className="bg-white p-6 rounded-2xl border border-slate-200 space-y-4">
             <h2 className="font-bold text-lg text-navy-900">{t("Admission Procedure", "ভর্তি প্রক্রিয়া")}</h2>
             <ul className="space-y-3">
@@ -69,19 +69,12 @@ export default function AdmissionsInfoPage() {
             </ul>
           </div>
 
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 space-y-4">
-            <h2 className="font-bold text-lg text-navy-900 flex items-center gap-2">
-              <FileText className="w-5 h-5 text-royal-700" />
-              {t("Required Documents", "প্রয়োজনীয় নথিপত্র")}
-            </h2>
-            <ul className="space-y-3">
-              {docs.map((d, i) => (
-                <li key={i} className="flex items-start gap-2.5 text-sm text-slate-700">
-                  <CheckCircle2 className="w-4 h-4 text-royal-700 shrink-0 mt-0.5" />
-                  <span>{d}</span>
-                </li>
-              ))}
-            </ul>
+          <div className="bg-white p-4 rounded-2xl border border-slate-200">
+            <img
+              src="/images/kidzee-admission-poster.jpg"
+              alt="Kidzee Alipurduar Admission Going On 2027-2028"
+              className="w-full rounded-xl object-contain max-h-[420px] mx-auto"
+            />
           </div>
         </div>
 
