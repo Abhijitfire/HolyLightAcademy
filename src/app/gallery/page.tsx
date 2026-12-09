@@ -7,7 +7,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { GalleryPhoto, loadGalleryPhotos } from "@/lib/store";
 import { X, Sparkles, Palette, Music, BookOpen, TreePine, PartyPopper } from "lucide-react";
 
-const CATEGORIES = ["All", "Classroom", "Activities", "Celebrations", "Events", "Campus"];
+const CATEGORIES = ["All", "Classroom", "Activities", "Sports", "Celebrations", "Events", "Campus"];
 
 const GALLERY_ITEMS = [
   {

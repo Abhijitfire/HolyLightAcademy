@@ -584,10 +584,12 @@ export default function AdminDashboardPage() {
                       onChange={(e) => setGalleryCategory(e.target.value)}
                       className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white"
                     >
-                      <option value="School Events">School Events</option>
-                      <option value="Annual Functions">Annual Functions</option>
+                      <option value="Classroom">Classroom</option>
+                      <option value="Activities">Activities</option>
                       <option value="Sports">Sports</option>
                       <option value="Celebrations">Celebrations</option>
+                      <option value="Events">Events</option>
+                      <option value="Campus">Campus</option>
                     </select>
                   </div>
 
